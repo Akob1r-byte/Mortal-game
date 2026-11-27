@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QAHR JANGI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="960" height="540"></canvas>
+  <div id="menu">
+    <h1>QAHR JANGI</h1>
+    <p class="sub">Olov, muz va chaqmoq jangi. 15 jangchi, bitta g'olib.</p>
+    <div id="modes">
+      <button data-m="cpu" class="on">Kompyuterga qarshi</button>
+      <button data-m="2p">2 o'yinchi</button>
+    </div>
+    <p id="pick">1-o'yinchi, jangchingni tanla</p>
+    <div id="grid"></div>
+    <p class="help">1-o'yinchi: A/D yurish, W sakrash, S himoya, F musht, G tepish, H maxsus zarba.
+      2-o'yinchi: strelkalar, J musht, K tepish, L maxsus zarba. Esc: menyu.</p>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

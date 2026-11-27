@@ -1,0 +1,39 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #050102; color: #f3e6d0; font-family: Georgia, serif; }
+body { display: grid; place-items: center; }
+#app { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; }
+#game { width: 100%; height: 100%; display: block; background: #000; }
+
+#menu {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  gap: 1.1%; padding: 2.5% 3%; overflow: auto;
+  background: radial-gradient(ellipse at 50% 0%, #5a0f18 0%, #1a0308 55%, #080103 100%);
+}
+h1 {
+  font: 900 clamp(32px, 7vw, 84px) Impact, 'Arial Black', sans-serif; letter-spacing: .06em;
+  color: #f2b632; text-shadow: 0 3px 0 #8c1118, 0 0 28px #d12a1a;
+}
+.sub { font-style: italic; opacity: .8; font-size: clamp(12px, 1.6vw, 18px); }
+#modes { display: flex; gap: 10px; }
+#modes button {
+  padding: 8px 18px; background: #1a0a0c; color: #f3e6d0; border: 1px solid #6b2a2a;
+  font: inherit; cursor: pointer; font-size: clamp(12px, 1.5vw, 16px);
+}
+#modes button.on { background: #8c1118; border-color: #f2b632; color: #fff; }
+#pick { font-size: clamp(13px, 1.8vw, 20px); color: #f2b632; }
+
+#grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; max-width: 880px; }
+.card {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px;
+  background: #140609; border: 1px solid #3b1a1c; border-bottom: 4px solid var(--c);
+  color: #f3e6d0; cursor: pointer; font: inherit;
+}
+.card:hover, .card:focus-visible { background: #2a0d12; outline: 2px solid var(--c); transform: translateY(-2px); }
+.card i { font-style: normal; font-size: clamp(18px, 3vw, 32px); }
+.card b { font: 700 clamp(12px, 1.7vw, 18px) Georgia, serif; color: var(--c); }
+.card small { font-size: clamp(9px, 1.1vw, 12px); opacity: .75; }
+
+.help { max-width: 880px; text-align: center; font-size: clamp(10px, 1.2vw, 13px); opacity: .65; line-height: 1.5; }
+
+@media (max-width: 640px) { #grid { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
